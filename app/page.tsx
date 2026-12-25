@@ -15,7 +15,11 @@ export default function Home() {
   useEffect(() => {
     const saved = localStorage.getItem('gitrecap-recent-searches');
     if (saved) {
-      setRecentSearches(JSON.parse(saved));
+      try {
+        setRecentSearches(JSON.parse(saved));
+      } catch {
+        localStorage.removeItem('gitrecap-recent-searches');
+      }
     }
   }, []);
 
