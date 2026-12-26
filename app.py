@@ -516,4 +516,4 @@ if __name__ == '__main__':
         from waitress import serve
         serve(app, host=host, port=port, threads=4)
     else:
-        app.run(host=host, port=port, debug=True)
+        app.run(host=host, port=port, debug=os.getenv('FLASK_DEBUG') == '1')
