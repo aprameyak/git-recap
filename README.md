@@ -57,7 +57,7 @@ npm install
 NEXT_PUBLIC_BACKEND_URL=http://localhost:5000 npm run dev
 ```
 
-Other environment variables used by `webapp/`: `NEXT_PUBLIC_GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` for GitHub OAuth. There is no `.env.example` in the repo. In `webapp/`, submitting the search form while signed out redirects to GitHub login, but the code-for-token exchange in `webapp/app/auth/callback/page.tsx` runs in the browser, where the non-public client secret is not available, so treat that login flow as unfinished. The quick-search buttons and the root app do not require login and use GitHub's anonymous rate limit.
+There is no `.env.example` in the repo. Neither `app/` nor `webapp/` require login; both use GitHub's anonymous rate limit unless you pass a `token` query parameter to the API.
 
 There are no automated tests. CI (`.github/workflows/ci.yml`) runs `npm ci` and `npm run build` for the root app and for `webapp/`.
 
@@ -65,7 +65,7 @@ There are no automated tests. CI (`.github/workflows/ci.yml`) runs `npm ci` and 
 
 - `app.py` is the Flask API. `GET /analyze/<username>` fetches the user's profile, repos, and recent commits from the GitHub API (optionally with a `token` query parameter), then computes streaks, language percentages, weekly commits, commit hours, commit sentiment, and derived scores. `GET /trending` returns a fixed list of suggested users and `GET /stats` describes the API.
 - `app/page.tsx` and `app/components/Display.tsx` are the original Next.js frontend, which calls the API and renders the charts.
-- `webapp/` is a second copy of the frontend with Vercel Analytics and a GitHub login step added before searching.
+- `webapp/` is a second copy of the frontend with Vercel Analytics added, deployed to Cloudflare via `.github/workflows/deploy-cloudflare.yml`.
 
 ## Project structure
 
@@ -74,8 +74,7 @@ app.py              Flask API
 requirements.txt    Python dependencies
 Procfile            Waitress start command for hosting
 app/                Next.js frontend (root package.json)
-webapp/             Next.js frontend with analytics and OAuth (own package.json)
-vercel.json         /api rewrite to the hosted backend
+webapp/             Next.js frontend with analytics (own package.json, wrangler.jsonc)
 ```
 
 ## Contributing
