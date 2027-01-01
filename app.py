@@ -7,7 +7,6 @@ from datetime import datetime, timedelta
 from collections import defaultdict
 from textblob import TextBlob
 import time
-from functools import wraps
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 import re
